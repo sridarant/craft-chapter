@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Boards</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            background:linear-gradient(135deg,#0f172a,#1e3a8a,#312e81,#0f172a);
+            background-size:400% 400%;
+            animation:gradient 15s ease infinite;
+            color:#fff;
+            overflow-x:hidden;
+        }
+
+        /* Animated Background */
+        @keyframes gradient{
+            0%{background-position:0% 50%;}
+            50%{background-position:100% 50%;}
+            100%{background-position:0% 50%;}
+        }
+
+        /* Floating Glass Circles */
+
+        .circle{
+            position:fixed;
+            border-radius:50%;
+            filter:blur(90px);
+            z-index:-1;
+        }
+
+        .one{
+            width:320px;
+            height:320px;
+            background:#00d4ff;
+            top:-100px;
+            left:-100px;
+        }
+
+        .two{
+            width:300px;
+            height:300px;
+            background:#ff4ecd;
+            bottom:-120px;
+            right:-80px;
+        }
+
+        .three{
+            width:220px;
+            height:220px;
+            background:#6c63ff;
+            top:45%;
+            left:45%;
+        }
+
+        /* Header */
+
+        header{
+            width:90%;
+            max-width:1200px;
+            margin:20px auto;
+
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+
+            padding:20px 35px;
+
+            background:rgba(255,255,255,.08);
+            backdrop-filter:blur(18px);
+            -webkit-backdrop-filter:blur(18px);
+
+            border:1px solid rgba(255,255,255,.15);
+            border-radius:20px;
+
+            box-shadow:0 8px 32px rgba(0,0,0,.3);
+        }
+
+        header h2{
+            font-size:28px;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            font-size:18px;
+            transition:.3s;
+        }
+
+        nav a:hover{
+            color:#7dd3fc;
+        }
+
+        /* Hero */
+
+        .hero{
+            width:90%;
+            max-width:1200px;
+            margin:30px auto;
+            padding:70px 20px;
+            text-align:center;
+
+            background:rgba(255,255,255,.08);
+            backdrop-filter:blur(20px);
+
+            border:1px solid rgba(255,255,255,.15);
+            border-radius:25px;
+
+            box-shadow:0 10px 40px rgba(0,0,0,.3);
+        }
+
+        .hero h1{
+            font-size:52px;
+            margin-bottom:15px;
+        }
+
+        .hero p{
+            color:#d1d5db;
+            font-size:20px;
+        }
+
+        /* Product Card */
+
+        main{
+            width:90%;
+            max-width:950px;
+            margin:40px auto;
+            overflow:hidden;
+
+            background:rgba(255,255,255,.08);
+            backdrop-filter:blur(20px);
+
+            border:1px solid rgba(255,255,255,.15);
+            border-radius:25px;
+
+            box-shadow:0 10px 40px rgba(0,0,0,.3);
+            transition:.3s;
+        }
+
+        main:hover{
+            transform:translateY(-8px);
+        }
+
+        main img{
+            width:100%;
+            height:420px;
+            object-fit:cover;
+        }
+
+        .content{
+            padding:35px;
+        }
+
+        .price{
+            color:#4ade80;
+            font-size:34px;
+            font-weight:bold;
+            margin:15px 0;
+        }
+
+        .content h2,
+        .content h3{
+            margin-bottom:15px;
+        }
+
+        .content p{
+            color:#e5e7eb;
+            margin-bottom:25px;
+            line-height:1.8;
+        }
+
+        /* Features */
+
+        .features{
+            list-style:none;
+            margin-top:20px;
+        }
+
+        .features li{
+            margin:15px 0;
+            padding-left:30px;
+            position:relative;
+            color:#f8fafc;
+        }
+
+        .features li::before{
+            content:"✔";
+            color:#22c55e;
+            position:absolute;
+            left:0;
+            font-weight:bold;
+        }
+
+        /* Buttons */
+
+        .buttons{
+            display:flex;
+            gap:15px;
+            margin-top:35px;
+        }
+
+        .btn{
+            flex:1;
+            text-align:center;
+            text-decoration:none;
+            color:white;
+            padding:15px;
+
+            background:rgba(255,255,255,.12);
+            backdrop-filter:blur(15px);
+
+            border:1px solid rgba(255,255,255,.2);
+            border-radius:12px;
+
+            transition:.35s;
+        }
+
+        .btn:hover{
+            transform:translateY(-4px);
+            background:rgba(255,255,255,.2);
+            box-shadow:0 8px 20px rgba(0,0,0,.3);
+        }
+
+        .buy{
+            background:rgba(34,197,94,.25);
+        }
+
+        .buy:hover{
+            background:rgba(34,197,94,.45);
+        }
+
+        /* Footer */
+
+        footer{
+            width:90%;
+            max-width:1200px;
+            margin:50px auto 20px;
+
+            text-align:center;
+            padding:20px;
+
+            background:rgba(255,255,255,.08);
+            backdrop-filter:blur(20px);
+
+            border:1px solid rgba(255,255,255,.15);
+            border-radius:20px;
+
+            color:#d1d5db;
+        }
+
+        /* Responsive */
+
+        @media(max-width:768px){
+
+            header{
+                flex-direction:column;
+                gap:15px;
+            }
+
+            .hero h1{
+                font-size:36px;
+            }
+
+            .hero p{
+                font-size:18px;
+            }
+
+            main img{
+                height:260px;
+            }
+
+            .buttons{
+                flex-direction:column;
+            }
+
+        }
+        /*                                                  */
+        #status{
+            margin:20px 0;
+            padding:15px;
+            border-radius:10px;
+            background:rgba(255,255,255,.15);
+            font-size:18px;
+            text-align:center;
+        }
+
+        #soldBtn{
+            width:100%;
+            padding:15px;
+            border:none;
+            border-radius:12px;
+            font-size:18px;
+            cursor:pointer;
+            color:white;
+            background:#2563eb;
+            margin-bottom:20px;
+            transition:.3s;
+        }
+
+        #soldBtn:hover{
+            background:#1d4ed8;
+        }
+    </style>
+
+</head>
+<body>
+
+<!-- Background Glow -->
+<div class="circle one"></div>
+<div class="circle two"></div>
+<div class="circle three"></div>
+
+<header>
+
+    <h2>♟ Chess Boards</h2>
+
+    <nav>
+        <a href="index.html">← Home</a>
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <h1>Chessboard</h1>
+
+</section>
+
+<main>
+
+    <img src="https://images.unsplash.com/photo-1586165368502-1bad197a6461?auto=format&fit=crop&w=1200&q=80"
+         alt="Chess Board">
+
+    <div class="content">
+
+        <h2>Product Description</h2>
+
+        <div class="price">50</div>
+
+        <p>
+            Experience the timeless strategy of chess with this premium cardboard
+            chess board. Lightweight, durable, and easy to carry, it's perfect for
+            beginners, students, clubs, and travel enthusiasts. The board folds
+            compactly and includes a storage container for the chess pieces.
+        </p>
+
+        <h3>Features</h3>
+
+        <ul class="features">
+            <li>Premium thick cardboard construction</li>
+            <li>Portable foldable design</li>
+            <li>Storage box included</li>
+            <li>Lightweight and travel friendly</li>
+            <li>Ideal for beginners and professionals</li>
+            <li>Classic black & white squares</li>
+        </ul>
+
+        <div class="buttons">
+
+            <button class="btn buy" onclick="alert('Please ask shopkeeper to show the peice')">Buy Now</button>
+
+            <a href="index.html" class="btn">⬅ Back to Home</a>
+
+        </div>
+
+    </div>
+
+    <div class="content">
+
+        <h3>Availability</h3>
+
+        <p id="status">Checking availability...</p>
+
+        <button id="soldBtn" onclick="markSold()">
+            Ask Shopkeeper
+        </button>
+
+        <div class="buttons">
+            <a href="index.html" class="btn">⬅ Back to Home</a>
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+
+    © 2026 Chess Boards • Play • Learn • Improve
+
+</footer>
+<script>
+
+    const statusBox = document.getElementById("status");
+    const soldBtn = document.getElementById("soldBtn");
+
+
+    // Load saved status when page opens
+
+    window.onload = function(){
+
+        let sold = localStorage.getItem("chessboard");
+
+
+        if(sold === "sold"){
+
+            showSold();
+
+        }
+
+        else{
+
+            showAvailable();
+
+        }
+
+    };
+
+
+
+    // Shopkeeper/customer button
+
+    function markSold(){
+
+        let alreadySold = localStorage.getItem("chessboard");
+
+
+        if(alreadySold === "sold"){
+
+            alert("This chess board has already been sold.");
+
+            return;
+
+        }
+
+
+
+        let confirmSold = confirm(
+            "Did the shopkeeper confirm that this chess board is sold?"
+        );
+
+
+
+        if(confirmSold){
+
+            localStorage.setItem("chessboard","sold");
+
+            showSold();
+
+        }
+
+        else{
+
+            showAvailable();
+
+        }
+
+    }
+
+
+
+    // Sold display
+
+    function showSold(){
+
+        statusBox.innerHTML =
+            "🔴 Sorry, this chess board has already been sold.";
+
+        statusBox.style.background =
+            "rgba(220,38,38,.25)";
+
+
+        soldBtn.innerHTML="Sold Out";
+
+        soldBtn.disabled=true;
+
+        soldBtn.style.background="#6b7280";
+
+        soldBtn.style.cursor="not-allowed";
+
+    }
+
+
+
+    // Available display
+
+    function showAvailable(){
+
+        statusBox.innerHTML =
+            "🟢 This chess board is available.";
+
+        statusBox.style.background =
+            "rgba(34,197,94,.25)";
+
+
+        soldBtn.innerHTML="Ask Shopkeeper";
+
+        soldBtn.disabled=false;
+
+        soldBtn.style.background="#2563eb";
+
+    }
+
+
+</script>
+</body>
+</html>

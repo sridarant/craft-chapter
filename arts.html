@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Craft & Chapter | Books, Crafts & Origami</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ================================
+   Google Font
+==================================*/
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+  /* ================================
+     Reset
+  ==================================*/
+  *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+  }
+
+  html{
+    scroll-behavior:smooth;
+  }
+
+  body{
+    min-height:100vh;
+    overflow-x:hidden;
+    color:#fff;
+
+    background:
+            radial-gradient(circle at top left,#ffb86c 0%,transparent 35%),
+            radial-gradient(circle at bottom right,#7c3aed 0%,transparent 35%),
+            linear-gradient(135deg,#ff6b6b,#ff9f43,#8b5cf6);
+
+    background-attachment:fixed;
+    position:relative;
+  }
+
+  /* Floating Blur Background */
+
+  body::before,
+  body::after{
+    content:"";
+    position:fixed;
+    width:350px;
+    height:350px;
+    border-radius:50%;
+    filter:blur(90px);
+    opacity:.45;
+    z-index:-1;
+  }
+
+  body::before{
+    background:#00d4ff;
+    top:-120px;
+    left:-120px;
+  }
+
+  body::after{
+    background:#ff4fa3;
+    bottom:-120px;
+    right:-120px;
+  }
+
+  /* ================================
+     Header
+  ==================================*/
+
+  header{
+    width:90%;
+    max-width:1200px;
+
+    margin:35px auto;
+
+    text-align:center;
+    padding:80px 40px;
+
+    background:rgba(255,255,255,.12);
+
+    border:1px solid rgba(255,255,255,.25);
+
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+
+    border-radius:30px;
+
+    box-shadow:
+            0 8px 32px rgba(0,0,0,.15),
+            inset 0 1px 1px rgba(255,255,255,.2);
+  }
+
+  header h1{
+    font-size:3.5rem;
+    margin-bottom:20px;
+  }
+
+  header p{
+    max-width:650px;
+    margin:auto;
+    font-size:1.1rem;
+    color:#f2f2f2;
+    line-height:1.8;
+  }
+
+  /* ================================
+     Sections
+  ==================================*/
+
+  section{
+    width:90%;
+    max-width:1200px;
+
+    margin:40px auto;
+
+    padding:55px;
+
+    background:rgba(255,255,255,.10);
+
+    border:1px solid rgba(255,255,255,.2);
+
+    backdrop-filter:blur(18px);
+
+    border-radius:30px;
+
+    box-shadow:0 8px 32px rgba(0,0,0,.15);
+  }
+
+  .section-title{
+    text-align:center;
+    font-size:2.3rem;
+    margin-bottom:45px;
+  }
+
+  /* ================================
+     Buttons
+  ==================================*/
+
+  .btn,
+  .buy,
+  button{
+
+    display:inline-block;
+
+    text-decoration:none;
+
+    background:rgba(255,255,255,.18);
+
+    color:white;
+
+    padding:14px 28px;
+
+    border-radius:40px;
+
+    border:1px solid rgba(255,255,255,.2);
+
+    backdrop-filter:blur(10px);
+
+    transition:.3s;
+
+    cursor:pointer;
+  }
+
+  .btn:hover,
+  .buy:hover,
+  button:hover{
+
+    transform:translateY(-5px);
+
+    background:rgba(255,255,255,.28);
+
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+  }
+
+  /* ================================
+     Products
+  ==================================*/
+
+  .products{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+    gap:30px;
+  }
+
+  .card{
+
+    background:rgba(255,255,255,.14);
+
+    border:1px solid rgba(255,255,255,.2);
+
+    backdrop-filter:blur(20px);
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+    transition:.35s;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+  }
+
+  .card:hover{
+
+    transform:translateY(-10px) scale(1.03);
+
+    background:rgba(255,255,255,.22);
+
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+  }
+
+  .card img{
+
+    width:100%;
+
+    height:220px;
+
+    object-fit:cover;
+  }
+
+  .card-content{
+
+    padding:25px;
+  }
+
+  .card h3{
+
+    margin-bottom:10px;
+  }
+
+  .card p{
+
+    color:#ececec;
+
+    line-height:1.7;
+  }
+
+  .price{
+
+    margin:15px 0;
+
+    font-size:1.3rem;
+
+    font-weight:bold;
+
+    color:#fff;
+  }
+
+  /* ================================
+     About
+  ==================================*/
+
+  .about{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+    gap:45px;
+
+    align-items:center;
+  }
+
+  .about img{
+
+    width:100%;
+
+    border-radius:20px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+  }
+
+  .about p{
+
+    line-height:1.8;
+
+    color:#f1f1f1;
+  }
+
+  .about ul{
+
+    line-height:2;
+
+    color:#fff;
+  }
+
+  /* ================================
+     Contact
+  ==================================*/
+
+  .contact{
+
+    max-width:700px;
+
+    margin:auto;
+
+    background:rgba(255,255,255,.14);
+
+    border:1px solid rgba(255,255,255,.2);
+
+    backdrop-filter:blur(20px);
+
+    border-radius:25px;
+
+    padding:35px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.15);
+  }
+
+  input,
+  textarea{
+
+    width:100%;
+
+    padding:15px;
+
+    margin:12px 0;
+
+    border-radius:12px;
+
+    border:1px solid rgba(255,255,255,.25);
+
+    background:rgba(255,255,255,.12);
+
+    color:white;
+
+    backdrop-filter:blur(10px);
+
+    outline:none;
+  }
+
+  input::placeholder,
+  textarea::placeholder{
+
+    color:rgba(255,255,255,.75);
+  }
+
+  textarea{
+
+    resize:vertical;
+  }
+
+  /* ================================
+     Footer
+  ==================================*/
+
+  footer{
+
+    width:90%;
+
+    max-width:1200px;
+
+    margin:40px auto;
+
+    text-align:center;
+
+    padding:35px;
+
+    background:rgba(255,255,255,.12);
+
+    border:1px solid rgba(255,255,255,.2);
+
+    backdrop-filter:blur(18px);
+
+    border-radius:25px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.15);
+  }
+
+  footer p{
+
+    margin-top:10px;
+
+    color:#ececec;
+  }
+
+  /* ================================
+     Responsive
+  ==================================*/
+
+  @media(max-width:768px){
+
+    header{
+
+      padding:60px 25px;
+    }
+
+    header h1{
+
+      font-size:2.5rem;
+    }
+
+    .section-title{
+
+      font-size:2rem;
+    }
+
+    section{
+
+      padding:35px 20px;
+    }
+
+  }
+
+</style>
+
+</head>
+<body>
+
+<header>
+
+  <h1>🎨 Craft & Chapter</h1>
+
+  <p>
+    Beautiful handmade arts, creative crafts, and origami made for the smile it gives when you buy it.
+    Perfect for play.
+  </p>
+
+  <a href="#shop" class="btn">Shop Now</a>
+
+</header>
+
+<section id="shop">
+
+  <h2 class="section-title">Featured Collection</h2>
+
+  <div class="products">
+
+    <div class="card">
+      <img src="airsmall.jpeg">
+      <div class="card-content">
+        <h3>Phones(Dummy)</h3>
+        <p>Hand Made phones that look realistic.</p>
+        <div class="price"></div>
+        <a href="phone.html" class="buy">Browse collections</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="katana.png">
+      <div class="card-content">
+        <h3>Daggers and Katanas</h3>
+        <p>Simple katanas with blunt edge for safety.</p>
+        <div class="price"></div>
+        <button class="buy" onclick="alert('Ask Shopkeeper to show samples')">Browse collections</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="origami.png">
+      <div class="card-content">
+        <h3>Origami</h3>
+        <p>Elegant handmade paper origami collection.</p>
+        <div class="price"></div>
+        <button class="buy" onclick="alert('Ask Shopkeeper to show samples')">Browse collections</button>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<section>
+
+  <h2 class="section-title">Why Choose Us?</h2>
+
+  <div class="about">
+
+    <div>
+      <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=80">
+    </div>
+
+    <div>
+
+      <h3>Handcrafted with Love</h3>
+
+      <p style="margin-top:15px;">
+        Every craft is hand crafted with passion and care to give you a fun and supreme experiance while using it.
+      </p>
+
+      <br>
+
+      <ul style="line-height:2;">
+        <li>✔ Handmade Products</li>
+        <li>✔ Premium Quality</li>
+        <li>✔ Different types</li>
+      </ul>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section>
+
+  <h2 class="section-title">Contact Us</h2>
+
+  <div class="contact">
+
+    <form>
+
+      <input type="text" placeholder="Your Name">
+
+      <input type="email" placeholder="Email">
+
+      <textarea rows="5" placeholder="Message"></textarea>
+
+      <button type="submit">Send Message</button>
+
+    </form>
+
+  </div>
+
+</section>
+
+<footer>
+
+  <h3>Craft & Chapter</h3>
+
+  <p>Books. Arts. Origami</p>
+
+  <p style="margin-top:10px;">
+    © 2026 Crafts & Chapter. All Rights Reserved.
+  </p>
+
+</footer>
+
+</body>
+</html>

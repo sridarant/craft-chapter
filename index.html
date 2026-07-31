@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Craft & Chapter | Crafts • Chessboards • Books</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            scroll-behavior:smooth;
+        }
+
+        body{
+            font-family:'Poppins',sans-serif;
+            color:#fff;
+            min-height:100vh;
+            background:
+                    radial-gradient(circle at top left,#c084fc 0%,transparent 35%),
+                    radial-gradient(circle at bottom right,#38bdf8 0%,transparent 35%),
+                    linear-gradient(135deg,#111827,#1e293b,#0f172a);
+            overflow-x:hidden;
+        }
+
+        body::before{
+            content:"";
+            position:fixed;
+            inset:0;
+            backdrop-filter:blur(70px);
+            z-index:-2;
+        }
+
+        /* Floating background circles */
+
+        .blob{
+            position:fixed;
+            border-radius:50%;
+            filter:blur(80px);
+            opacity:.45;
+            z-index:-1;
+        }
+
+        .blob1{
+            width:350px;
+            height:350px;
+            background:#8b5cf6;
+            top:-100px;
+            left:-100px;
+        }
+
+        .blob2{
+            width:300px;
+            height:300px;
+            background:#06b6d4;
+            bottom:-80px;
+            right:-80px;
+        }
+
+        nav{
+            width:90%;
+            max-width:1200px;
+            margin:30px auto;
+            padding:18px 35px;
+
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+
+            background:rgba(255,255,255,.08);
+            border:1px solid rgba(255,255,255,.15);
+            backdrop-filter:blur(20px);
+            border-radius:20px;
+        }
+
+        .logo{
+            font-size:1.6rem;
+            font-weight:700;
+        }
+
+        nav ul{
+            display:flex;
+            list-style:none;
+            gap:30px;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            opacity:.9;
+            transition:.3s;
+        }
+
+        nav a:hover{
+            opacity:1;
+            color:#c4b5fd;
+        }
+
+        .hero{
+            width:90%;
+            max-width:1200px;
+            margin:60px auto;
+            display:grid;
+            grid-template-columns:1.2fr .8fr;
+            gap:40px;
+            align-items:center;
+        }
+
+        .glass{
+            background:rgba(255,255,255,.08);
+            border:1px solid rgba(255,255,255,.15);
+            backdrop-filter:blur(22px);
+            border-radius:30px;
+            padding:45px;
+            box-shadow:0 10px 40px rgba(0,0,0,.2);
+        }
+
+        h1{
+            font-size:3.5rem;
+            line-height:1.1;
+            margin-bottom:20px;
+        }
+
+        .hero p{
+            color:#d6d6d6;
+            line-height:1.8;
+            margin-bottom:30px;
+        }
+
+        .buttons{
+            display:flex;
+            gap:15px;
+            flex-wrap:wrap;
+        }
+
+        button{
+            border:none;
+            padding:15px 28px;
+            border-radius:50px;
+            font-size:16px;
+            cursor:pointer;
+            transition:.3s;
+        }
+
+        .primary{
+            background:white;
+            color:#111827;
+            font-weight:600;
+        }
+
+        .secondary{
+            background:rgba(255,255,255,.12);
+            color:white;
+            border:1px solid rgba(255,255,255,.2);
+        }
+
+        button:hover{
+            transform:translateY(-4px);
+        }
+
+        .products{
+            display:grid;
+            gap:20px;
+        }
+
+        .card{
+            background:rgba(255,255,255,.08);
+            border:1px solid rgba(255,255,255,.15);
+            backdrop-filter:blur(20px);
+            border-radius:24px;
+            padding:25px;
+            transition:.35s;
+        }
+
+        .card:hover{
+            transform:translateY(-8px);
+            background:rgba(255,255,255,.12);
+        }
+
+        .icon{
+            font-size:3rem;
+            margin-bottom:15px;
+        }
+
+        .card h3{
+            margin-bottom:10px;
+        }
+
+        .card p{
+            color:#d7d7d7;
+            line-height:1.7;
+        }
+
+        footer{
+            width:90%;
+            max-width:1200px;
+            margin:60px auto;
+            text-align:center;
+
+            background:rgba(255,255,255,.08);
+            border:1px solid rgba(255,255,255,.15);
+            backdrop-filter:blur(20px);
+            border-radius:20px;
+
+            padding:25px;
+            color:#ddd;
+        }
+
+        @media(max-width:900px){
+
+            .hero{
+                grid-template-columns:1fr;
+            }
+
+            nav{
+                flex-direction:column;
+                gap:20px;
+            }
+
+            nav ul{
+                flex-wrap:wrap;
+                justify-content:center;
+            }
+
+            h1{
+                font-size:2.5rem;
+            }
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+
+<nav>
+    <div class="logo">Craft & Chapter</div>
+
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="arts.html">Crafts</a></li>
+        <li><a href="chess.html">Chessboards</a></li>
+        <li><a href="https://book-buddies-six.vercel.app">Books</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+
+    <div class="glass">
+        <h1>Handcrafted Treasures for Curious Minds.</h1>
+
+        <p>
+            Discover beautifully handcrafted décor, premium wooden
+            chessboards, and carefully selected books that inspire creativity,
+            strategy, and lifelong learning. Every product is chosen for its
+            craftsmanship and timeless quality.
+        </p>
+
+        <div class="buttons">
+            <button class="primary">Explore Collection</button>
+            <button class="secondary">Our Story</button>
+        </div>
+    </div>
+
+    <div class="products">
+
+        <div class="card">
+            <div class="icon">🎨</div>
+            <h3>Handmade Crafts</h3>
+            <p>
+                Beautiful handmade arts, creative crafts, and origami made for the smile it gives when you buy it.
+                Perfect for play.
+            </p>
+
+        </div>
+
+        <div class="card">
+            <div class="icon">♟️</div>
+            <h3>Luxury Chessboards</h3>
+            <p>
+                Premium chessboards for young kids or travel.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📚</div>
+            <h3>Books</h3>
+            <p>
+                Quality pre-loved children's books at prices that make sense.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    © 2026 Crafts & Chapters • Handmade Crafts • Chessboards • Books
+</footer>
+
+</body>
+</html>

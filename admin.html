@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Craft & Chapter Admin</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            background:#111827;
+            color:white;
+            text-align:center;
+            padding:50px;
+        }
+
+        .card{
+            background:#1f2937;
+            max-width:500px;
+            margin:auto;
+            padding:30px;
+            border-radius:20px;
+        }
+
+        button{
+            padding:12px 20px;
+            margin:10px;
+            border:none;
+            border-radius:10px;
+            cursor:pointer;
+            color:white;
+            font-size:16px;
+        }
+
+        .sold{
+            background:#dc2626;
+        }
+
+        .available{
+            background:#16a34a;
+        }
+
+        #panel{
+            display:none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<div class="card">
+
+    <h1>🔐 Admin Panel</h1>
+
+
+    <button onclick="login()">
+        Admin Login
+    </button>
+
+
+
+    <div id="panel">
+
+
+        <h2>Products</h2>
+
+
+        <h3>Chess Board</h3>
+
+        <button class="sold"
+                onclick="sold('chessboard')">
+            Sold Out
+        </button>
+
+        <button class="available"
+                onclick="available('chessboard')">
+            Available
+        </button>
+
+
+
+        <h3>iPhone 16 Pro Max</h3>
+
+        <button class="sold"
+                onclick="sold('iphone16promax')">
+            Sold Out
+        </button>
+
+        <button class="available"
+                onclick="available('iphone16promax')">
+            Available
+        </button>
+
+
+
+        <h3>Samsung S24 Ultra</h3>
+
+        <button class="sold"
+                onclick="sold('s24ultra')">
+            Sold Out
+        </button>
+
+        <button class="available"
+                onclick="available('s24ultra')">
+            Available
+        </button>
+
+
+    </div>
+
+
+</div>
+
+
+
+<script>
+
+
+    const admins={
+
+        "Srivats":"Sri@135",
+        "Darshan":"Darsh@135",
+        "Reyansh":"Rey@135"
+
+    };
+
+
+
+    function login(){
+
+        let user=prompt("Username");
+
+        let pass=prompt("Password");
+
+
+        if(admins[user]===pass){
+
+            alert("Login Successful");
+
+            document.getElementById("panel").style.display="block";
+
+        }
+
+        else{
+
+            alert("Wrong Login");
+
+        }
+
+    }
+
+
+
+
+    function sold(product){
+
+        localStorage.setItem(product,"sold");
+
+        alert("Marked Sold Out");
+
+    }
+
+
+
+    function available(product){
+
+        localStorage.setItem(product,"available");
+
+        alert("Marked Available");
+
+    }
+
+
+
+</script>
+
+
+</body>
+</html>
